@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ayadi & Vyaa Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 15px;
+            margin: 0;
+            background: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .reload-btn {
+            background: #6c757d;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 500px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .green {
+            background-color: #bdf5bd;
+        }
+
+        .red {
+            background-color: #ffb3b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ayadi & Vyaa Calculator</h2>
+
+    <input type="number" id="length" placeholder="Enter Length" step="any">
+    <input type="number" id="width" placeholder="Enter Width" step="any">
+
+    <button onclick="calculate()">Add to Table</button>
+    <button class="reload-btn" onclick="reloadPage()">Reload Page</button>
+
+    <div class="table-container">
+        <table id="resultTable">
+            <tr>
+                <th>Length</th>
+                <th>Width</th>
+                <th>Ayadi</th>
+                <th>Vyaa</th>
+                <th>Result</th>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    let length = parseFloat(document.getElementById("length").value);
+    let width = parseFloat(document.getElementById("width").value);
+
+    if (isNaN(length) || isNaN(width)) {
+        alert("Enter valid numbers");
+        return;
+    }
+
+    let area = length * width;
+    let ayadi = (area * 9) % 8;
+    let vyaa = (area * 3) % 8;
+
+    let table = document.getElementById("resultTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = length;
+    row.insertCell(1).innerText = width;
+
+    let ayadiCell = row.insertCell(2);
+    ayadiCell.innerText = ayadi;
+
+    let vyaaCell = row.insertCell(3);
+    vyaaCell.innerText = vyaa;
+
+    let resultCell = row.insertCell(4);
+
+    if (ayadi % 2 === 0) {
+        ayadiCell.classList.add("red");
+        resultCell.innerText = "Bad";
+        resultCell.classList.add("red");
+    } else {
+        ayadiCell.classList.add("green");
+
+        if (ayadi > vyaa) {
+            resultCell.innerText = "Good Good";
+            resultCell.classList.add("green");
+        } else {
+            resultCell.innerText = "Good Bad";
+        }
+    }
+}
+
+function reloadPage() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
