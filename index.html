@@ -1,32 +1,49 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Ayadi & Vyaa Calculator</title>
+    <title>Ayadi & Vyaa</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
         body {
             font-family: Arial;
-            padding: 15px;
             margin: 0;
-            background: #f9f9f9;
+            padding: 10px;
+            background: #f4f4f4;
         }
 
         h2 {
             text-align: center;
+            margin: 8px 0;
         }
 
         .container {
-            max-width: 500px;
+            max-width: 600px;
             margin: auto;
+        }
+
+        /* FORMULA TOP */
+        .formula {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .box {
+            flex: 1;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            box-shadow: 0 0 3px rgba(0,0,0,0.1);
         }
 
         input, button {
             width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            font-size: 16px;
-            border-radius: 6px;
+            padding: 10px;
+            margin-top: 6px;
+            font-size: 14px;
+            border-radius: 5px;
             border: 1px solid #ccc;
             box-sizing: border-box;
         }
@@ -37,73 +54,96 @@
             border: none;
         }
 
-        button:hover {
-            background: #0056b3;
-        }
-
         .reload-btn {
             background: #6c757d;
         }
 
-        .table-container {
-            overflow-x: auto;
-            margin-top: 20px;
-        }
-
+        /* TABLE */
         table {
-            border-collapse: collapse;
             width: 100%;
-            min-width: 500px;
+            border-collapse: collapse;
+            margin-top: 10px;
             background: white;
         }
 
         th, td {
             border: 1px solid #ddd;
-            padding: 10px;
+            padding: 6px;
+            font-size: 12px;
             text-align: center;
+            word-wrap: break-word;
         }
 
         th {
             background: #333;
             color: white;
-            position: sticky;
-            top: 0;
         }
 
         .green {
-            background-color: #bdf5bd;
+            background-color: #c8f7c5;
+            font-weight: bold;
         }
 
         .red {
-            background-color: #ffb3b3;
+            background-color: #f8bcbc;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Ayadi & Vyaa Calculator</h2>
 
-    <input type="number" id="length" placeholder="Enter Length" step="any">
-    <input type="number" id="width" placeholder="Enter Width" step="any">
+    <h2>Ayadi & Vyaa</h2>
 
-    <button onclick="calculate()">Add to Table</button>
-    <button class="reload-btn" onclick="reloadPage()">Reload Page</button>
+    <!-- FORMULA TOP -->
+    <div class="formula">
+        <div class="box">
+            <b>Ayadi</b><br>
+            L×W=A → A×9 → ÷8
+        </div>
+        <div class="box">
+            <b>Vyaa</b><br>
+            L×W=A → A×3 → ÷8
+        </div>
+    </div>
 
-    <div class="table-container">
-        <table id="resultTable">
+    <!-- INPUT -->
+    <input type="number" id="length" placeholder="Length">
+    <input type="number" id="width" placeholder="Width">
+
+    <button onclick="calculate()">Add</button>
+    <button class="reload-btn" onclick="location.reload()">Reload</button>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
             <tr>
-                <th>Length</th>
-                <th>Width</th>
+                <th>L</th>
+                <th>W</th>
                 <th>Ayadi</th>
                 <th>Vyaa</th>
                 <th>Result</th>
+                <th>Type</th>
             </tr>
-        </table>
-    </div>
+        </thead>
+        <tbody id="body"></tbody>
+    </table>
+
 </div>
 
 <script>
+function getAyadiType(r) {
+    if (r === 1) return "Dhwaj";
+    if (r === 2) return "Dhoom";
+    if (r === 3) return "Sinh";
+    if (r === 4) return "Shwan";
+    if (r === 5) return "Vrush";
+    if (r === 6) return "Khar";
+    if (r === 7) return "Gaj";
+    if (r === 0) return "Kak";
+}
+
 function calculate() {
     let length = parseFloat(document.getElementById("length").value);
     let width = parseFloat(document.getElementById("width").value);
@@ -117,38 +157,35 @@ function calculate() {
     let ayadi = (area * 9) % 8;
     let vyaa = (area * 3) % 8;
 
-    let table = document.getElementById("resultTable");
-    let row = table.insertRow();
+    let type = getAyadiType(ayadi);
 
-    row.insertCell(0).innerText = length;
-    row.insertCell(1).innerText = width;
-
-    let ayadiCell = row.insertCell(2);
-    ayadiCell.innerText = ayadi;
-
-    let vyaaCell = row.insertCell(3);
-    vyaaCell.innerText = vyaa;
-
-    let resultCell = row.insertCell(4);
+    let resultText = "";
+    let className = "";
 
     if (ayadi % 2 === 0) {
-        ayadiCell.classList.add("red");
-        resultCell.innerText = "Bad";
-        resultCell.classList.add("red");
+        resultText = "Bad";
+        className = "red";
     } else {
-        ayadiCell.classList.add("green");
-
         if (ayadi > vyaa) {
-            resultCell.innerText = "Good Good";
-            resultCell.classList.add("green");
+            resultText = "Good Good";
+            className = "green";
         } else {
-            resultCell.innerText = "Good Bad";
+            resultText = "Good Bad";
         }
     }
-}
 
-function reloadPage() {
-    location.reload();
+    let row = `
+        <tr>
+            <td>${length}</td>
+            <td>${width}</td>
+            <td>${ayadi}</td>
+            <td>${vyaa}</td>
+            <td class="${className}">${resultText}</td>
+            <td>${type}</td>
+        </tr>
+    `;
+
+    document.getElementById("body").innerHTML += row;
 }
 </script>
 
